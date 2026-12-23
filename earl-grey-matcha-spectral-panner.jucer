@@ -6,7 +6,7 @@
               pluginName="Earl Grey Matcha Spectral Panner" pluginDesc="Earl Grey Matcha Spectral Panner"
               pluginManufacturer="Jiwoo Son" pluginManufacturerCode="Csjw"
               pluginCode="Egms" companyName="Jiwoo Son" bundleIdentifier="com.jiwooson.earl-grey-matcha-spectral-panner"
-              version="1.0.1" companyWebsite="www/xelestial.net">
+              version="1.0.2" companyWebsite="www/xelestial.net">
   <MAINGROUP id="tqMbTj" name="Earl Grey Matcha Spectral Panner">
     <GROUP id="{EC897493-2F16-D341-7D75-E0DDCB1F8C37}" name="Source">
       <FILE id="ILU1hs" name="matcha_cup.png" compile="0" resource="1" file="../../../Downloads/matcha_cup.png"/>

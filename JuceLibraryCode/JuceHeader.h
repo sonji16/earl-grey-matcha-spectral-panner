@@ -45,7 +45,7 @@ namespace ProjectInfo
 {
     const char* const  projectName    = "Earl Grey Matcha Spectral Panner";
     const char* const  companyName    = "Jiwoo Son";
-    const char* const  versionString  = "1.0.1";
-    const int          versionNumber  = 0x10001;
+    const char* const  versionString  = "1.0.2";
+    const int          versionNumber  = 0x10002;
 }
 #endif
