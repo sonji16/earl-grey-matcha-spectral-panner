@@ -12,7 +12,7 @@ int main (int c, char** v) { ScopedJuceInitialiser_GUI gui; int bad = 0;
   auto run = [] (AudioPluginInstance& p) { AudioBuffer<float> b (2, 512); b.clear(); MidiBuffer m; for (int i = 0; i < 4; ++i) p.processBlock (b, m); };
   auto skip = [] (AudioProcessorParameter* p) { auto n = p->getName (40); return n == "Bypass" || n.contains ("MIDI"); };
   auto A = mk(), B = mk(), D = mk(); float x = 0.f;
-  for (auto* p : A->getParameters()) { if (skip (p)) continue; p->setValue (p->getValue() > .5f ? .1f + x : .9f - x); x += .01f;   // always far from the default }
+  for (auto* p : A->getParameters()) { if (skip (p)) continue; p->setValue (p->getValue() > .5f ? .1f + x : .9f - x); x += .01f;   /* always far from the default */ }
   run (*A); MemoryBlock s; A->getStateInformation (s);
   A->setStateInformation (s.getData(), (int) s.getSize()); run (*A);   // snaps to real knob steps
   B->setStateInformation (s.getData(), (int) s.getSize()); run (*B);
