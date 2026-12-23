@@ -10,7 +10,7 @@ Built with JUCE/C++ by **Jiwoo Son**
 
 Part of the **Matcha Series** — sister plugin to [Strawberry Matcha Delay](https://github.com/sonji16/strawberry-matcha-delay)
 
-v1.0.0 
+v1.0.1 
 
 Install: Available at [Releases](https://github.com/sonji16/earl-grey-matcha-spectral-panner/releases)
 
@@ -20,7 +20,7 @@ Formats: VST3 and AU
 
 ## How It Works
 
-The plugin splits your audio into two frequency bands at a crossover point using cascaded IIR lowpass filters. The low band (LPF) pans to one side while the high band (HPF) pans to the opposite side. An LFO continuously moves the crossover point, creating a wide stereo field where different frequencies move in opposite directions.
+The plugin splits your audio into two frequency bands at a crossover point using cascaded IIR lowpass filters. The low band (LPF) pans to one side while the high band (HPF) pans to the opposite side. An LFO continuously moves the two filter cutoffs in opposite directions around the center frequency, creating a wide stereo field where different frequencies move in opposite directions.
 
 ### Signal Flow
 
@@ -32,15 +32,15 @@ Input (stereo summed to mono)
   └──► HPF (dry - LPF) ──────────► Equal power pan (R↔L) ──┘
                     ▲
                     │
-              LFO drives crossover frequency (log scale)
+              LFO drives both cutoffs, mirrored (log scale)
               Depth scales LFO modulation amount
               Width scales stereo pan spread
 ```
 
 ### Key DSP Details
 
-- **Highpass via subtraction**: HPF = dry signal − lowpassed signal, ensuring the two bands always sum to unity (mono-compatible)
-- **Logarithmic crossover modulation**: `cutoff = centerFreq × 2^((lfo − 0.5) × sweepOctaves × 2)` — sweeps in musical octaves, not linear Hz
+- **Highpass via subtraction**: HPF = dry signal − a second lowpassed signal. Its cutoff mirrors the LPF's, so the bands overlap or leave a gap as the LFO moves, and they do not sum back to the exact dry signal
+- **Logarithmic crossover modulation**: `cutoff = centerFreq × 2^((lfo − 0.5) × sweepOctaves × 2)` — sweeps in musical octaves, not linear Hz. The HPF uses the opposite sign
 - **Equal power panning**: `gain = sqrt(position)` — no volume dip at center
 - **Cascaded IIR filters**: 1–4 stages of `juce::IIRFilter` in series (12–48 dB/oct)
 - **LFO phase accumulator**: `phase += rate / sampleRate` with subtraction-based wrap for drift-free frequency accuracy
@@ -69,7 +69,7 @@ Input (stereo summed to mono)
 | Subtle stereo width | 0.05 – 0.15 Hz | 30 – 50% | 80 – 100% | 800 – 1500 Hz |
 | Natural movement | 0.3 – 0.8 Hz | 50 – 70% | 70 – 90% | 600 – 1200 Hz |
 | Dramatic sweep | 1.0 – 2.0 Hz | 80 – 100% | 100% | 500 – 1000 Hz |
-| Rhythmic panning | Sync to BPM | 70 – 90% | 100% | 800 – 1500 Hz |
+| Rhythmic panning | Set by hand (0.5 Hz = one 4/4 bar at 120 BPM) | 70 – 90% | 100% | 800 – 1500 Hz |
 
 For **making a track sound massive without obvious movement**: rate 0.05 Hz, depth 30-50%, width 80-100%, center freq around 1000 Hz. 
 Slower rate makes it sound spatial but not sweeping.
@@ -102,7 +102,7 @@ Slower rate makes it sound spatial but not sweeping.
 1. Download the `.pkg` installer from [Releases](https://github.com/sonji16/earl-grey-matcha-spectral-panner/releases)
 2. Double-click to install
 3. Restart your DAW
-4. The plugin appears as "JiwooSonSpectralPanner" in VST3/AU plugin lists
+4. The plugin appears as "Earl Grey Matcha Spectral Panner" in VST3/AU plugin lists
 
 ### Manual Install
 Copy the plugin files to:
