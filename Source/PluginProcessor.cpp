@@ -319,13 +319,19 @@ float JiwooSonSpectralPannerAudioProcessor::chooseLFO(float phase, int shape)
     }
 }
 //==============================================================================
+// saves all parameter values with the DAW project or preset
 void JiwooSonSpectralPannerAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
-    
+    if (auto xml = parameters.copyState().createXml())
+        copyXmlToBinary (*xml, destData);
 }
 
+// restores the saved parameter values when the project or preset is opened
 void JiwooSonSpectralPannerAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
+    if (auto xml = getXmlFromBinary (data, sizeInBytes))
+        if (xml->hasTagName (parameters.state.getType()))
+            parameters.replaceState (juce::ValueTree::fromXml (*xml));
 }
 
 //==============================================================================
